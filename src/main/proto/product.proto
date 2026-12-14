@@ -1,0 +1,50 @@
+
+syntax = "proto3";
+
+// Protobuf package
+package product;
+
+// Java generation options
+option java_multiple_files = true;
+option java_package = "com.example.product";
+option java_outer_classname = "ProductProto";
+
+// Product information
+message Product {
+    int64 product_id = 1;
+    string name = 2;
+    string description = 3;
+    double price = 4;
+    bool available = 5;
+    string category = 6;
+}
+
+// Request for a single product
+message ProductRequest {
+    int64 product_id = 1;
+}
+
+// Request for a list of products
+message ProductListRequest {
+    string category = 1;
+}
+
+// Response containing multiple products
+message ProductListResponse {
+    repeated Product products = 1;
+}
+
+// Product service definition
+service ProductService {
+
+    // Retrieve one product
+    rpc GetProduct(ProductRequest) returns (Product);
+
+    // Retrieve available products
+    rpc GetAvailableProducts(ProductListRequest)
+        returns (ProductListResponse);
+
+    // Stream products from the server
+    rpc StreamProducts(ProductListRequest)
+        returns (stream Product);
+}
